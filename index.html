@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Song Generator — WarLike</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="notes-container" aria-hidden="true"></div>
+
+<main class="container">
+
+  <header class="header">
+    <div class="badge">
+      <div class="waveform" id="waveform-left" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      AI Song Generator
+      <div class="waveform" id="waveform-right" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <h1>Compose ta<br>chanson avec l'IA</h1>
+    <p class="subtitle">Choisis un style, une humeur, un thème — et laisse l'IA écrire pour toi.</p>
+  </header>
+
+  <div class="card">
+
+    <div class="field access">
+      <label class="field-label" for="key-input">Ta clé API Anthropic</label>
+      <div class="access-row">
+        <input class="theme-input" id="key-input" type="password" autocomplete="off" spellcheck="false" maxlength="300" placeholder="sk-ant-…">
+        <input class="theme-input" id="model-input" type="text" autocomplete="off" spellcheck="false" maxlength="80" aria-label="Modèle (facultatif)">
+      </div>
+      <label class="access-keep"><input type="checkbox" id="key-keep"> Garder la clé jusqu'à la fermeture de cet onglet</label>
+      <p class="access-note">Les paroles sont écrites par un modèle Claude, appelé directement depuis ton navigateur avec ta propre clé : l'usage est facturé sur ton compte Anthropic. La clé n'est envoyée qu'à api.anthropic.com et n'est enregistrée nulle part, sauf dans cet onglet si tu coches la case. Le second champ permet de choisir un autre modèle.</p>
+    </div>
+
+    <div class="field">
+      <span class="field-label" id="genre-label">Genre musical</span>
+      <div class="chips" id="genre-chips" role="group" aria-labelledby="genre-label"></div>
+    </div>
+
+    <div class="field">
+      <span class="field-label" id="mood-label">Ambiance / Humeur</span>
+      <div class="chips" id="mood-chips" role="group" aria-labelledby="mood-label"></div>
+    </div>
+
+    <div class="field">
+      <span class="field-label" id="lang-label">Langue</span>
+      <div class="chips" id="lang-chips" role="group" aria-labelledby="lang-label"></div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="theme-input">Thème (optionnel)</label>
+      <input class="theme-input" id="theme-input" type="text" maxlength="200"
+        placeholder="Ex : une lettre jamais envoyée, la ville la nuit, un amour de jeunesse...">
+    </div>
+
+    <button type="button" class="gen-btn" id="gen-btn">✦ Générer la chanson</button>
+  </div>
+
+  <div class="error-box" id="error-box" role="alert"></div>
+  <div class="notice-box" id="notice-box" role="status"></div>
+  <p class="visually-hidden" id="status" role="status"></p>
+
+  <section id="song-result" aria-label="Chanson générée">
+    <div class="title-row">
+      <div>
+        <div class="song-meta" id="song-meta"></div>
+        <h2 class="song-title" id="song-title"></h2>
+      </div>
+      <div class="title-actions">
+        <button type="button" class="copy-btn" id="copy-btn" data-label="⎘ Copier">⎘ Copier</button>
+        <button type="button" class="copy-btn" id="download-btn">⬇ Fichier .txt</button>
+      </div>
+    </div>
+    <div id="sections-container"></div>
+    <button type="button" class="regen-btn" id="regen-btn">↺ Regénérer une nouvelle version</button>
+  </section>
+
+</main>
+
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
